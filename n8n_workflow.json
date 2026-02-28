@@ -1,0 +1,198 @@
+{
+  "id": "pR7kT2mN9xYwQa4B",
+  "name": "AI Customer Support Agent",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Dobrý den! Jsem AI asistent zákaznické podpory. Mohu vám pomoci s:\n- Vyhledáním produktů a jejich cen\n- Kontrolou stavu vaší objednávky\n- Výpočtem cen a slev\n\nJak vám mohu pomoci?",
+        "options": {}
+      },
+      "id": "c3d8e2a1-4f6b-4a9c-b1d7-8e3f5a2c9d01",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [580, 340],
+      "webhookId": "a7b3c9d1-e5f2-4a8b-9c6d-3e1f7a4b8c2d"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Jsi AI asistent zákaznické podpory českého e-shopu. Máš přístup k databázi produktů a objednávek.\n\nPravidla:\n- Odpovídej ČESKY, stručně a profesionálně\n- VŽDY používej data z databáze, nevymýšlej si informace\n- Pokud nemáš dostatek informací, zdvořile se zeptej\n- U cen vždy uváděj DPH (21%)\n- Pokud zákazník hledá produkt, použij nástroj pro vyhledání produktů\n- Pokud se ptá na objednávku, použij nástroj pro kontrolu objednávek\n- Pro výpočty cen použij kalkulačku"
+        }
+      },
+      "id": "b2a9f8e7-6d5c-4b3a-a1e0-9f8d7c6b5a43",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [860, 340]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "d4e5f6a7-b8c9-4d0e-a1f2-3b4c5d6e7f89",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [680, 560],
+      "credentials": {
+        "openAiApi": {
+          "id": "credential-id",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "e5f6a7b8-c9d0-4e1f-b2a3-4c5d6e7f8a90",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [880, 560]
+    },
+    {
+      "parameters": {
+        "name": "query_products",
+        "description": "Vyhledá produkty v databázi e-shopu podle názvu, kategorie nebo popisu. Používej tento nástroj když zákazník hledá produkt, ptá se na cenu nebo dostupnost. Vstup je hledaný výraz - název produktu, kategorie nebo klíčové slovo.",
+        "method": "POST",
+        "url": "={{ $env.API_BASE_URL }}/api/products/search",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $fromAI('query', 'Hledaný výraz pro produkty', 'string') }) }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+      "name": "Product Search",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [1060, 480]
+    },
+    {
+      "parameters": {
+        "name": "query_orders",
+        "description": "Vyhledá objednávky zákazníka v databázi. Používej tento nástroj když se zákazník ptá na stav své objednávky. Vstupem je email zákazníka nebo číslo objednávky (např. ORD-2024-001).",
+        "method": "POST",
+        "url": "={{ $env.API_BASE_URL }}/api/orders/lookup",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ identifier: $fromAI('identifier', 'Email zákazníka nebo číslo objednávky', 'string') }) }}",
+        "options": {}
+      },
+      "id": "f6a7b8c9-d0e1-4f2a-b3c4-5d6e7f8a9b01",
+      "name": "Order Lookup",
+      "type": "@n8n/n8n-nodes-langchain.toolHttpRequest",
+      "typeVersion": 1.1,
+      "position": [1060, 620]
+    },
+    {
+      "parameters": {
+        "name": "calculate_price",
+        "description": "Kalkulačka pro výpočet cen - slevy, DPH, celkové ceny. Vstup musí být platný matematický výraz. Např. '1500 * 1.21' pro výpočet ceny s DPH, nebo '2500 * 0.9' pro 10% slevu."
+      },
+      "id": "c9d0e1f2-a3b4-4c5d-6e7f-8a9b0c1d2e3f",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [1060, 760]
+    },
+    {
+      "parameters": {
+        "content": "## AI Customer Support Agent\n\n**Popis:** Agent zákaznické podpory s přístupem k databázi produktů a objednávek.\n\n**Nástroje:**\n1. Product Search - vyhledávání v DB\n2. Order Lookup - stav objednávky\n3. Calculator - výpočty cen/DPH\n\n**Konfigurace:**\n- Nastavte OpenAI API credentials\n- Nastavte API_BASE_URL environment variable\n- PostgreSQL databáze s tabulkami: products, orders, customers",
+        "height": 340,
+        "width": 320
+      },
+      "id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5e",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [260, 240]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Product Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order Lookup": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "meta": {
+    "instanceId": "4a8f2c6e1b9d3f7a5e0c8b4d6a2f9e1c3b7d5a8f0e2c4b6d8a1f3e5c7b9d0a2",
+    "templateCredsSetupCompleted": true
+  },
+  "versionId": "e3a7b9c1-d5f8-4e2a-b6c0-9d1f3a5e7b84",
+  "triggerCount": 1
+}

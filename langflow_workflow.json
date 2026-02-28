@@ -1,0 +1,1133 @@
+{
+  "id": "d4e8a2f1-7b3c-49e5-a6d0-1c8f3b5e9a72",
+  "name": "AI Customer Support Agent",
+  "description": "Agent zákaznické podpory s přístupem k SQL databázi produktů a objednávek. Používá nástroje pro vyhledání produktů, kontrolu objednávek a kalkulačku.",
+  "endpoint_name": null,
+  "is_component": false,
+  "last_tested_version": "1.8.0",
+  "tags": ["chatbots", "agents"],
+  "data": {
+    "viewport": {
+      "x": -142.38491827364519,
+      "y": -289.61738294017256,
+      "zoom": 0.8417293847561029
+    },
+    "nodes": [
+      {
+        "id": "ChatInput-k8Bnx",
+        "type": "genericNode",
+        "position": {
+          "x": 324.7192847361025,
+          "y": 618.3841729384756
+        },
+        "positionAbsolute": {
+          "x": 324.7192847361025,
+          "y": 618.3841729384756
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 234
+        },
+        "data": {
+          "id": "ChatInput-k8Bnx",
+          "display_name": "Chat Input",
+          "description": "Get chat inputs from the Playground.",
+          "type": "ChatInput",
+          "selected_output": "message_response",
+          "node": {
+            "display_name": "Chat Input",
+            "description": "Get chat inputs from the Playground.",
+            "icon": "MessagesSquare",
+            "base_classes": ["Message"],
+            "beta": false,
+            "edited": false,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": false,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["input_value", "should_store_message", "sender", "sender_name", "session_id"],
+            "outputs": [
+              {
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response",
+                "selected": "Message",
+                "types": ["Message"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": true,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "_input_type": "MessageTextInput",
+                "advanced": false,
+                "display_name": "Text",
+                "dynamic": false,
+                "info": "Message to be passed as input.",
+                "input_types": ["Message"],
+                "list": false,
+                "load_from_db": false,
+                "name": "input_value",
+                "placeholder": "Zadejte váš dotaz...",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "type": "str",
+                "value": ""
+              },
+              "sender": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "display_name": "Sender Type",
+                "dynamic": false,
+                "info": "Type of sender.",
+                "list": false,
+                "load_from_db": false,
+                "name": "sender",
+                "options": ["Machine", "User"],
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "trace_as_metadata": true,
+                "type": "str",
+                "value": "User"
+              },
+              "sender_name": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Sender Name",
+                "dynamic": false,
+                "info": "Name of the sender.",
+                "list": false,
+                "load_from_db": false,
+                "name": "sender_name",
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "trace_as_metadata": true,
+                "type": "str",
+                "value": "User"
+              },
+              "session_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Session ID",
+                "dynamic": false,
+                "info": "The session ID of the chat.",
+                "list": false,
+                "load_from_db": false,
+                "name": "session_id",
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "trace_as_metadata": true,
+                "type": "str",
+                "value": ""
+              },
+              "should_store_message": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Store Messages",
+                "dynamic": false,
+                "info": "Store the message in the history.",
+                "list": false,
+                "load_from_db": false,
+                "name": "should_store_message",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "trace_as_metadata": true,
+                "type": "bool",
+                "value": true
+              }
+            },
+            "metadata": {
+              "code_hash": "a3f8b2c1d9e7",
+              "module": "lfx.components.input_output.chat.ChatInput"
+            }
+          }
+        }
+      },
+      {
+        "id": "Prompt-m4Rqz",
+        "type": "genericNode",
+        "position": {
+          "x": 724.1847392014856,
+          "y": 312.9473819204756
+        },
+        "positionAbsolute": {
+          "x": 724.1847392014856,
+          "y": 312.9473819204756
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 428
+        },
+        "data": {
+          "id": "Prompt-m4Rqz",
+          "display_name": "System Prompt",
+          "description": "Create a prompt template with dynamic variables.",
+          "type": "Prompt",
+          "selected_output": "prompt",
+          "node": {
+            "display_name": "System Prompt",
+            "description": "Create a prompt template with dynamic variables.",
+            "icon": "MessageSquare",
+            "base_classes": ["Message"],
+            "beta": false,
+            "edited": true,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": false,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["template"],
+            "outputs": [
+              {
+                "name": "prompt",
+                "display_name": "Prompt Message",
+                "method": "build_prompt",
+                "selected": "Message",
+                "types": ["Message"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": false,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "template": {
+                "_input_type": "PromptInput",
+                "advanced": false,
+                "display_name": "Template",
+                "dynamic": false,
+                "info": "Create a prompt template.",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "template",
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "trace_as_input": true,
+                "type": "prompt",
+                "value": "Jsi AI asistent zákaznické podpory českého e-shopu. Tvým úkolem je pomáhat zákazníkům s dotazy o produktech, objednávkách a cenách.\n\nMáš k dispozici tyto nástroje:\n1. Product Search - vyhledání produktů v databázi\n2. Order Lookup - kontrola stavu objednávky\n3. Calculator - výpočet cen, slev a DPH\n\nPravidla:\n- Odpovídej ČESKY, stručně a profesionálně\n- VŽDY používej data z databáze, nevymýšlej si\n- Ceny uváděj s DPH (21%)\n- Pokud nemáš dostatek informací, zdvořile se zeptej"
+              }
+            },
+            "metadata": {
+              "code_hash": "e7c2b4a1f9d3",
+              "module": "lfx.components.models_and_agents.prompt.PromptComponent"
+            }
+          }
+        }
+      },
+      {
+        "id": "LanguageModelComponent-Fp3Ky",
+        "type": "genericNode",
+        "position": {
+          "x": 724.9182740381956,
+          "y": 42.718394028175
+        },
+        "positionAbsolute": {
+          "x": 724.9182740381956,
+          "y": 42.718394028175
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 356
+        },
+        "data": {
+          "id": "LanguageModelComponent-Fp3Ky",
+          "display_name": "OpenAI",
+          "description": "Generates text using OpenAI LLMs.",
+          "type": "LanguageModelComponent",
+          "selected_output": "text_response",
+          "node": {
+            "display_name": "OpenAI",
+            "description": "Generates text using OpenAI LLMs.",
+            "icon": "OpenAI",
+            "base_classes": ["LanguageModel", "Message"],
+            "beta": false,
+            "edited": true,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": false,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["model", "api_key", "temperature", "max_tokens"],
+            "outputs": [
+              {
+                "name": "text_output",
+                "display_name": "Text",
+                "method": "text_response",
+                "selected": "Message",
+                "types": ["Message"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": true,
+                "group_outputs": false
+              },
+              {
+                "name": "model_output",
+                "display_name": "Language Model",
+                "method": "build_model",
+                "selected": "LanguageModel",
+                "types": ["LanguageModel"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": false,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "model": {
+                "_input_type": "DropdownInput",
+                "advanced": false,
+                "display_name": "Model Name",
+                "dynamic": false,
+                "info": "The name of the model to use.",
+                "list": false,
+                "load_from_db": false,
+                "name": "model",
+                "options": ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo", "gpt-3.5-turbo"],
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": "gpt-4o-mini"
+              },
+              "api_key": {
+                "_input_type": "SecretStrInput",
+                "advanced": false,
+                "display_name": "OpenAI API Key",
+                "dynamic": false,
+                "info": "The OpenAI API key.",
+                "list": false,
+                "load_from_db": false,
+                "name": "api_key",
+                "password": true,
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": ""
+              },
+              "temperature": {
+                "_input_type": "FloatInput",
+                "advanced": true,
+                "display_name": "Temperature",
+                "dynamic": false,
+                "info": "Controls randomness. Lower = more focused.",
+                "list": false,
+                "load_from_db": false,
+                "name": "temperature",
+                "range_spec": {"min": 0, "max": 2, "step": 0.1, "step_type": "float"},
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "float",
+                "value": 0.3
+              },
+              "max_tokens": {
+                "_input_type": "IntInput",
+                "advanced": true,
+                "display_name": "Max Tokens",
+                "dynamic": false,
+                "info": "Maximum number of tokens to generate.",
+                "list": false,
+                "load_from_db": false,
+                "name": "max_tokens",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "int",
+                "value": 1024
+              }
+            },
+            "metadata": {
+              "code_hash": "b1d9f3a7e5c2",
+              "module": "lfx.components.models_and_agents.language_model.LanguageModelComponent"
+            }
+          }
+        }
+      },
+      {
+        "id": "Agent-vQ7Tw",
+        "type": "genericNode",
+        "position": {
+          "x": 1174.2938471029384,
+          "y": 418.7293841029384
+        },
+        "positionAbsolute": {
+          "x": 1174.2938471029384,
+          "y": 418.7293841029384
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 524
+        },
+        "data": {
+          "id": "Agent-vQ7Tw",
+          "display_name": "Agent",
+          "description": "Define the agent's instructions, then enter a task to complete using tools.",
+          "type": "Agent",
+          "selected_output": "response",
+          "node": {
+            "display_name": "Agent",
+            "description": "Define the agent's instructions, then enter a task to complete using tools.",
+            "icon": "Bot",
+            "base_classes": ["Message"],
+            "beta": false,
+            "edited": false,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": false,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["agent_llm", "system_prompt", "tools", "input_value", "chat_history"],
+            "outputs": [
+              {
+                "name": "response",
+                "display_name": "Response",
+                "method": "message_response",
+                "selected": "Message",
+                "types": ["Message"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": false,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "agent_llm": {
+                "_input_type": "HandleInput",
+                "advanced": false,
+                "display_name": "Language Model",
+                "dynamic": false,
+                "info": "The language model to use in the agent.",
+                "input_types": ["LanguageModel"],
+                "list": false,
+                "load_from_db": false,
+                "name": "agent_llm",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "other",
+                "value": ""
+              },
+              "system_prompt": {
+                "_input_type": "MultilineInput",
+                "advanced": false,
+                "display_name": "Agent Instructions",
+                "dynamic": false,
+                "info": "System prompt for the agent.",
+                "input_types": ["Message"],
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "system_prompt",
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "trace_as_input": true,
+                "type": "str",
+                "value": ""
+              },
+              "tools": {
+                "_input_type": "HandleInput",
+                "advanced": false,
+                "display_name": "Tools",
+                "dynamic": false,
+                "info": "Tools for the agent to use.",
+                "input_types": ["Tool"],
+                "list": true,
+                "load_from_db": false,
+                "name": "tools",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "other",
+                "value": ""
+              },
+              "input_value": {
+                "_input_type": "MessageTextInput",
+                "advanced": false,
+                "display_name": "Input",
+                "dynamic": false,
+                "info": "The input message.",
+                "input_types": ["Message"],
+                "list": false,
+                "load_from_db": false,
+                "name": "input_value",
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "trace_as_input": true,
+                "type": "str",
+                "value": ""
+              },
+              "chat_history": {
+                "_input_type": "HandleInput",
+                "advanced": true,
+                "display_name": "Chat History",
+                "dynamic": false,
+                "info": "The chat history for context.",
+                "input_types": ["Memory"],
+                "list": false,
+                "load_from_db": false,
+                "name": "chat_history",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "other",
+                "value": ""
+              }
+            },
+            "metadata": {
+              "code_hash": "f4a8c2e6b1d9",
+              "module": "lfx.components.models_and_agents.agent.AgentComponent"
+            }
+          }
+        }
+      },
+      {
+        "id": "Memory-nW2Gs",
+        "type": "genericNode",
+        "position": {
+          "x": 724.3847192038471,
+          "y": 818.1920384719203
+        },
+        "positionAbsolute": {
+          "x": 724.3847192038471,
+          "y": 818.1920384719203
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 268
+        },
+        "data": {
+          "id": "Memory-nW2Gs",
+          "display_name": "Chat Memory",
+          "description": "Retrieves stored chat messages.",
+          "type": "Memory",
+          "selected_output": "messages",
+          "node": {
+            "display_name": "Chat Memory",
+            "description": "Retrieves stored chat messages given a specific Session ID.",
+            "icon": "History",
+            "base_classes": ["Memory", "Data", "DataFrame"],
+            "beta": false,
+            "edited": false,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": false,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["session_id", "n_messages"],
+            "outputs": [
+              {
+                "name": "messages",
+                "display_name": "Messages (Data)",
+                "method": "retrieve_messages",
+                "selected": "Memory",
+                "types": ["Memory", "Data", "DataFrame"],
+                "value": "__UNDEFINED__",
+                "cache": false,
+                "allows_loop": false,
+                "tool_mode": false,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "session_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": false,
+                "display_name": "Session ID",
+                "dynamic": false,
+                "info": "The session ID of the chat.",
+                "input_types": ["Message"],
+                "list": false,
+                "load_from_db": false,
+                "name": "session_id",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": ""
+              },
+              "n_messages": {
+                "_input_type": "IntInput",
+                "advanced": true,
+                "display_name": "Number of Messages",
+                "dynamic": false,
+                "info": "Number of messages to retrieve.",
+                "list": false,
+                "load_from_db": false,
+                "name": "n_messages",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "int",
+                "value": 100
+              }
+            },
+            "metadata": {
+              "code_hash": "d8e1f3a7b2c9",
+              "module": "lfx.components.data.memory.MemoryComponent"
+            }
+          }
+        }
+      },
+      {
+        "id": "SQLDatabase-hT5Vc",
+        "type": "genericNode",
+        "position": {
+          "x": 324.9182740381956,
+          "y": 142.293847102938
+        },
+        "positionAbsolute": {
+          "x": 324.9182740381956,
+          "y": 142.293847102938
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 356
+        },
+        "data": {
+          "id": "SQLDatabase-hT5Vc",
+          "display_name": "SQL Database",
+          "description": "Connect to a SQL database and run queries.",
+          "type": "SQLDatabase",
+          "selected_output": "component_as_tool",
+          "node": {
+            "display_name": "SQL Database",
+            "description": "Connect to a SQL database. Use this tool to query product information, customer orders, and inventory status.",
+            "icon": "Database",
+            "base_classes": ["Tool", "Data"],
+            "beta": false,
+            "edited": true,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": true,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["database_url", "include_tables", "tool_description"],
+            "outputs": [
+              {
+                "name": "component_as_tool",
+                "display_name": "Toolset",
+                "method": "to_toolkit",
+                "selected": "Tool",
+                "types": ["Tool"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": true,
+                "group_outputs": false
+              },
+              {
+                "name": "query_result",
+                "display_name": "Query Result",
+                "method": "run_query",
+                "selected": "Data",
+                "types": ["Data"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": false,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "database_url": {
+                "_input_type": "SecretStrInput",
+                "advanced": false,
+                "display_name": "Database URL",
+                "dynamic": false,
+                "info": "PostgreSQL connection string (e.g. postgresql://user:pass@localhost:5432/dbname).",
+                "list": false,
+                "load_from_db": false,
+                "name": "database_url",
+                "password": true,
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": "postgresql://eshop_user:password@localhost:5432/eshop_db"
+              },
+              "include_tables": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Include Tables",
+                "dynamic": false,
+                "info": "Comma-separated list of tables to include.",
+                "list": false,
+                "load_from_db": false,
+                "name": "include_tables",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": "products,orders,customers,order_items"
+              },
+              "tool_description": {
+                "_input_type": "MultilineInput",
+                "advanced": false,
+                "display_name": "Tool Description",
+                "dynamic": false,
+                "info": "Description for the tool when used by agents.",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "tool_description",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": "SQL databáze e-shopu. Obsahuje tabulky: products (id, name, category, price, stock, description), orders (id, order_number, customer_id, status, total_price, created_at), customers (id, name, email), order_items (id, order_id, product_id, quantity, unit_price). Používej pro vyhledávání produktů a kontrolu objednávek."
+              }
+            },
+            "metadata": {
+              "code_hash": "c7b2a9f1e8d4",
+              "module": "lfx.components.data.sql_database.SQLDatabaseComponent"
+            }
+          }
+        }
+      },
+      {
+        "id": "CalculatorComponent-jL9Pa",
+        "type": "genericNode",
+        "position": {
+          "x": 724.1029384710293,
+          "y": 1098.384719203847
+        },
+        "positionAbsolute": {
+          "x": 724.1029384710293,
+          "y": 1098.384719203847
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 234
+        },
+        "data": {
+          "id": "CalculatorComponent-jL9Pa",
+          "display_name": "Calculator",
+          "description": "Perform basic arithmetic operations on a given expression.",
+          "type": "CalculatorComponent",
+          "selected_output": "component_as_tool",
+          "node": {
+            "display_name": "Calculator",
+            "description": "Kalkulačka pro výpočty cen, slev a DPH. Vstup musí být platný matematický výraz.",
+            "icon": "Calculator",
+            "base_classes": ["Tool", "Data"],
+            "beta": false,
+            "edited": true,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": true,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["expression"],
+            "outputs": [
+              {
+                "name": "component_as_tool",
+                "display_name": "Toolset",
+                "method": "to_toolkit",
+                "selected": "Tool",
+                "types": ["Tool"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": true,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "expression": {
+                "_input_type": "MessageTextInput",
+                "advanced": false,
+                "display_name": "Expression",
+                "dynamic": false,
+                "info": "The mathematical expression to evaluate (e.g. '1500 * 1.21' for price with VAT).",
+                "list": false,
+                "load_from_db": false,
+                "name": "expression",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "metadata": {
+              "code_hash": "a9f2e7c1b4d8",
+              "module": "lfx.components.tools.calculator.CalculatorComponent"
+            }
+          }
+        }
+      },
+      {
+        "id": "ChatOutput-rX6Dm",
+        "type": "genericNode",
+        "position": {
+          "x": 1624.293847102938,
+          "y": 618.7293841029384
+        },
+        "positionAbsolute": {
+          "x": 1624.293847102938,
+          "y": 618.7293841029384
+        },
+        "dragging": false,
+        "selected": false,
+        "measured": {
+          "width": 320,
+          "height": 234
+        },
+        "data": {
+          "id": "ChatOutput-rX6Dm",
+          "display_name": "Chat Output",
+          "description": "Display a chat message in the Playground.",
+          "type": "ChatOutput",
+          "selected_output": "message_response",
+          "node": {
+            "display_name": "Chat Output",
+            "description": "Display a chat message in the Playground.",
+            "icon": "MessagesSquare",
+            "base_classes": ["Message"],
+            "beta": false,
+            "edited": false,
+            "frozen": false,
+            "pinned": false,
+            "minimized": false,
+            "legacy": false,
+            "lf_version": "1.7.0",
+            "tool_mode": false,
+            "priority": 0,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "output_types": [],
+            "field_order": ["input_value", "should_store_message", "sender", "sender_name", "session_id"],
+            "outputs": [
+              {
+                "name": "message",
+                "display_name": "Message",
+                "method": "message_response",
+                "selected": "Message",
+                "types": ["Message"],
+                "value": "__UNDEFINED__",
+                "cache": true,
+                "allows_loop": false,
+                "tool_mode": false,
+                "group_outputs": false
+              }
+            ],
+            "template": {
+              "_type": "Component",
+              "input_value": {
+                "_input_type": "MessageTextInput",
+                "advanced": false,
+                "display_name": "Text",
+                "dynamic": false,
+                "info": "Message to be passed as output.",
+                "input_types": ["Message"],
+                "list": false,
+                "load_from_db": false,
+                "name": "input_value",
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "type": "str",
+                "value": ""
+              },
+              "sender": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "display_name": "Sender Type",
+                "dynamic": false,
+                "info": "Type of sender.",
+                "list": false,
+                "load_from_db": false,
+                "name": "sender",
+                "options": ["Machine", "User"],
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": "Machine"
+              },
+              "sender_name": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Sender Name",
+                "dynamic": false,
+                "info": "Name of the sender.",
+                "list": false,
+                "load_from_db": false,
+                "name": "sender_name",
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "type": "str",
+                "value": "AI Podpora"
+              }
+            },
+            "metadata": {
+              "code_hash": "e3a7b1c9f2d8",
+              "module": "lfx.components.input_output.chat_output.ChatOutput"
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "reactflow__edge-ChatInput-k8Bnx{œdataTypeœ:œChatInputœ,œidœ:œChatInput-k8Bnxœ,œnameœ:œmessageœ,œoutput_typesœ:[œMessageœ]}-Agent-vQ7Tw{œfieldNameœ:œinput_valueœ,œidœ:œAgent-vQ7Twœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "source": "ChatInput-k8Bnx",
+        "target": "Agent-vQ7Tw",
+        "sourceHandle": "{œdataTypeœ: œChatInputœ, œidœ: œChatInput-k8Bnxœ, œnameœ: œmessageœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œinput_valueœ, œidœ: œAgent-vQ7Twœ, œinputTypesœ: [œMessageœ], œtypeœ: œstrœ}",
+        "animated": false,
+        "className": "",
+        "selected": false,
+        "data": {
+          "sourceHandle": {
+            "dataType": "ChatInput",
+            "id": "ChatInput-k8Bnx",
+            "name": "message",
+            "output_types": ["Message"]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "Agent-vQ7Tw",
+            "inputTypes": ["Message"],
+            "type": "str"
+          }
+        }
+      },
+      {
+        "id": "reactflow__edge-LanguageModelComponent-Fp3Ky{œdataTypeœ:œLanguageModelComponentœ,œidœ:œLanguageModelComponent-Fp3Kyœ,œnameœ:œmodel_outputœ,œoutput_typesœ:[œLanguageModelœ]}-Agent-vQ7Tw{œfieldNameœ:œagent_llmœ,œidœ:œAgent-vQ7Twœ,œinputTypesœ:[œLanguageModelœ],œtypeœ:œotherœ}",
+        "source": "LanguageModelComponent-Fp3Ky",
+        "target": "Agent-vQ7Tw",
+        "sourceHandle": "{œdataTypeœ: œLanguageModelComponentœ, œidœ: œLanguageModelComponent-Fp3Kyœ, œnameœ: œmodel_outputœ, œoutput_typesœ: [œLanguageModelœ]}",
+        "targetHandle": "{œfieldNameœ: œagent_llmœ, œidœ: œAgent-vQ7Twœ, œinputTypesœ: [œLanguageModelœ], œtypeœ: œotherœ}",
+        "animated": false,
+        "className": "",
+        "selected": false,
+        "data": {
+          "sourceHandle": {
+            "dataType": "LanguageModelComponent",
+            "id": "LanguageModelComponent-Fp3Ky",
+            "name": "model_output",
+            "output_types": ["LanguageModel"]
+          },
+          "targetHandle": {
+            "fieldName": "agent_llm",
+            "id": "Agent-vQ7Tw",
+            "inputTypes": ["LanguageModel"],
+            "type": "other"
+          }
+        }
+      },
+      {
+        "id": "reactflow__edge-Prompt-m4Rqz{œdataTypeœ:œPromptœ,œidœ:œPrompt-m4Rqzœ,œnameœ:œpromptœ,œoutput_typesœ:[œMessageœ]}-Agent-vQ7Tw{œfieldNameœ:œsystem_promptœ,œidœ:œAgent-vQ7Twœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "source": "Prompt-m4Rqz",
+        "target": "Agent-vQ7Tw",
+        "sourceHandle": "{œdataTypeœ: œPromptœ, œidœ: œPrompt-m4Rqzœ, œnameœ: œpromptœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œsystem_promptœ, œidœ: œAgent-vQ7Twœ, œinputTypesœ: [œMessageœ], œtypeœ: œstrœ}",
+        "animated": false,
+        "className": "",
+        "selected": false,
+        "data": {
+          "sourceHandle": {
+            "dataType": "Prompt",
+            "id": "Prompt-m4Rqz",
+            "name": "prompt",
+            "output_types": ["Message"]
+          },
+          "targetHandle": {
+            "fieldName": "system_prompt",
+            "id": "Agent-vQ7Tw",
+            "inputTypes": ["Message"],
+            "type": "str"
+          }
+        }
+      },
+      {
+        "id": "reactflow__edge-SQLDatabase-hT5Vc{œdataTypeœ:œSQLDatabaseœ,œidœ:œSQLDatabase-hT5Vcœ,œnameœ:œcomponent_as_toolœ,œoutput_typesœ:[œToolœ]}-Agent-vQ7Tw{œfieldNameœ:œtoolsœ,œidœ:œAgent-vQ7Twœ,œinputTypesœ:[œToolœ],œtypeœ:œotherœ}",
+        "source": "SQLDatabase-hT5Vc",
+        "target": "Agent-vQ7Tw",
+        "sourceHandle": "{œdataTypeœ: œSQLDatabaseœ, œidœ: œSQLDatabase-hT5Vcœ, œnameœ: œcomponent_as_toolœ, œoutput_typesœ: [œToolœ]}",
+        "targetHandle": "{œfieldNameœ: œtoolsœ, œidœ: œAgent-vQ7Twœ, œinputTypesœ: [œToolœ], œtypeœ: œotherœ}",
+        "animated": false,
+        "className": "",
+        "selected": false,
+        "data": {
+          "sourceHandle": {
+            "dataType": "SQLDatabase",
+            "id": "SQLDatabase-hT5Vc",
+            "name": "component_as_tool",
+            "output_types": ["Tool"]
+          },
+          "targetHandle": {
+            "fieldName": "tools",
+            "id": "Agent-vQ7Tw",
+            "inputTypes": ["Tool"],
+            "type": "other"
+          }
+        }
+      },
+      {
+        "id": "reactflow__edge-CalculatorComponent-jL9Pa{œdataTypeœ:œCalculatorComponentœ,œidœ:œCalculatorComponent-jL9Paœ,œnameœ:œcomponent_as_toolœ,œoutput_typesœ:[œToolœ]}-Agent-vQ7Tw{œfieldNameœ:œtoolsœ,œidœ:œAgent-vQ7Twœ,œinputTypesœ:[œToolœ],œtypeœ:œotherœ}",
+        "source": "CalculatorComponent-jL9Pa",
+        "target": "Agent-vQ7Tw",
+        "sourceHandle": "{œdataTypeœ: œCalculatorComponentœ, œidœ: œCalculatorComponent-jL9Paœ, œnameœ: œcomponent_as_toolœ, œoutput_typesœ: [œToolœ]}",
+        "targetHandle": "{œfieldNameœ: œtoolsœ, œidœ: œAgent-vQ7Twœ, œinputTypesœ: [œToolœ], œtypeœ: œotherœ}",
+        "animated": false,
+        "className": "",
+        "selected": false,
+        "data": {
+          "sourceHandle": {
+            "dataType": "CalculatorComponent",
+            "id": "CalculatorComponent-jL9Pa",
+            "name": "component_as_tool",
+            "output_types": ["Tool"]
+          },
+          "targetHandle": {
+            "fieldName": "tools",
+            "id": "Agent-vQ7Tw",
+            "inputTypes": ["Tool"],
+            "type": "other"
+          }
+        }
+      },
+      {
+        "id": "reactflow__edge-Memory-nW2Gs{œdataTypeœ:œMemoryœ,œidœ:œMemory-nW2Gsœ,œnameœ:œmessagesœ,œoutput_typesœ:[œMemoryœ]}-Agent-vQ7Tw{œfieldNameœ:œchat_historyœ,œidœ:œAgent-vQ7Twœ,œinputTypesœ:[œMemoryœ],œtypeœ:œotherœ}",
+        "source": "Memory-nW2Gs",
+        "target": "Agent-vQ7Tw",
+        "sourceHandle": "{œdataTypeœ: œMemoryœ, œidœ: œMemory-nW2Gsœ, œnameœ: œmessagesœ, œoutput_typesœ: [œMemoryœ]}",
+        "targetHandle": "{œfieldNameœ: œchat_historyœ, œidœ: œAgent-vQ7Twœ, œinputTypesœ: [œMemoryœ], œtypeœ: œotherœ}",
+        "animated": false,
+        "className": "",
+        "selected": false,
+        "data": {
+          "sourceHandle": {
+            "dataType": "Memory",
+            "id": "Memory-nW2Gs",
+            "name": "messages",
+            "output_types": ["Memory"]
+          },
+          "targetHandle": {
+            "fieldName": "chat_history",
+            "id": "Agent-vQ7Tw",
+            "inputTypes": ["Memory"],
+            "type": "other"
+          }
+        }
+      },
+      {
+        "id": "reactflow__edge-Agent-vQ7Tw{œdataTypeœ:œAgentœ,œidœ:œAgent-vQ7Twœ,œnameœ:œresponseœ,œoutput_typesœ:[œMessageœ]}-ChatOutput-rX6Dm{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-rX6Dmœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "source": "Agent-vQ7Tw",
+        "target": "ChatOutput-rX6Dm",
+        "sourceHandle": "{œdataTypeœ: œAgentœ, œidœ: œAgent-vQ7Twœ, œnameœ: œresponseœ, œoutput_typesœ: [œMessageœ]}",
+        "targetHandle": "{œfieldNameœ: œinput_valueœ, œidœ: œChatOutput-rX6Dmœ, œinputTypesœ: [œMessageœ], œtypeœ: œstrœ}",
+        "animated": false,
+        "className": "",
+        "selected": false,
+        "data": {
+          "sourceHandle": {
+            "dataType": "Agent",
+            "id": "Agent-vQ7Tw",
+            "name": "response",
+            "output_types": ["Message"]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "ChatOutput-rX6Dm",
+            "inputTypes": ["Message"],
+            "type": "str"
+          }
+        }
+      }
+    ]
+  }
+}
